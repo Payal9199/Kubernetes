@@ -1,0 +1,27 @@
+# Use official Python image as base
+FROM python:3.10-slim
+
+# Set working directory inside container
+WORKDIR /Kubernetes-practice
+
+# Copy your Python script into the container
+# first . is for everything in the current dir and second forexe in current dir (COPY . .)
+COPY test.py .
+
+# Expose the port your app uses (optional, depends on your code)
+EXPOSE 8000
+
+# Run the Python script when the container starts
+CMD ["python","test.py"]
+
+# Creating Docker Image
+# docker build -t image_name .
+# Display All Docker Images
+# 	docker images
+# Create Docker Container
+# docker run -it python-sum-app
+# 	docker run -d -p external_port:internal_port image_name (docker run -p 8000:8000 myapp)
+# 	-d = running container in detached mode
+# 	-p = used for port forwarding
+# Display Docker Containers
+# docker ps

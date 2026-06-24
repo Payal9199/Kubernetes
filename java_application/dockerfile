@@ -1,0 +1,19 @@
+FROM openjdk:11
+WORKDIR /javaapp
+COPY test.java
+CMD ["java", "test"]
+
+
+# docker build -t test .
+# docker images
+# docker run -p 8001:8001 -d test
+# docker ps
+
+````
+----
+FROM docker-public.artifacts.internal.spark.co.nz/ubi9:9.0.0-1604
+RUN yum -y install java-21-openjdk && yum -y clean all
+WORKDIR /app
+COPY target/admin-service-impl-1.0.0.jar /app/admin-service-impl-1.0.0.jar
+EXPOSE 8082
+ENTRYPOINT ["java", "-jar", "admin-service-impl-1.0.0.jar"]
